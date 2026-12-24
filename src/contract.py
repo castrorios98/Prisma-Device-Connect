@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contrato tipado del host simulado PDC-001E.
-
-Identificadores opacos y tipados (DeviceId, SessionId, MonitorId, ClientId),
-estado explícito del host, operaciones enumeradas y resultados tipados.
-Nunca se mezclan identificadores entre sí.
-"""
+"""Contrato tipado del host simulado PDC-001F."""
 from __future__ import annotations
 
 from enum import Enum
@@ -34,10 +29,9 @@ class Orientation(Enum):
 
 
 class OpaqueId:
-    """Identificador opaco tipado. No se mezclan subtipos entre sí."""
     def __init__(self, value: str):
         if not value:
-            raise ValueError("id vacía")
+            raise ValueError("id vacia")
         self._value = value
 
     @property
@@ -52,9 +46,6 @@ class OpaqueId:
 
     def __str__(self):
         return self._value
-
-    def __repr__(self):
-        return "%s(%s)" % (type(self).__name__, self._value)
 
 
 class DeviceId(OpaqueId):
@@ -117,7 +108,6 @@ class Resolution:
 
 
 class Result:
-    """Resultado tipado de cada operación (sin excepciones de control)."""
     def __init__(self, ok: bool, value=None, error: Optional[str] = None, code: str = "OK"):
         self.ok = ok
         self.value = value
@@ -152,6 +142,10 @@ class ErrorCodes:
     StaleEvent = "STALE_EVENT"
     BlockedByDriver = "BLOCKED_BY_DRIVER"
     Invalid = "INVALID"
+    InvalidType = "INVALID_TYPE"
+    NoImage = "NO_IMAGE"
+    StaleImage = "STALE_IMAGE"
+    AdapterFailed = "ADAPTER_FAILED"
 
 
 class MonitorInfo:
@@ -164,6 +158,7 @@ class MonitorInfo:
         self.simulated: bool = True
         self.surface_id: Optional[str] = None
         self.client_id: Optional[str] = None
+        self.geometry_generation: int = 0
 
 
 class DeviceInfo:
@@ -193,8 +188,8 @@ class InviteCode:
 
 
 class SyntheticSurface:
-    """Superficie sintética que representa una segunda pantalla sin tocar el
-    escritorio real. Solo texto, líneas finas y movimiento generados."""
+    """Superficie sintética. Identifica sesión, monitor, generación de
+    geometría y fotograma presentado."""
     def __init__(self):
         import uuid
         self.surface_id = uuid.uuid4().hex
@@ -206,6 +201,11 @@ class SyntheticSurface:
         self.text_lines: List[str] = []
         self.lines: List[str] = []
         self.frame: int = 0
+        self.geometry_generation: int = 0
+        self.presented_frame: int = 0
+        self.image_ready: bool = False
+        self.monitor_id: Optional[MonitorId] = None
+        self.session_id: Optional[SessionId] = None
 
     @property
     def is_portrait(self) -> bool:
@@ -214,6 +214,8 @@ class SyntheticSurface:
     def contains_point(self, x: int, y: int) -> bool:
         if self.resolution is None:
             return False
+        # Convención única: la resolución describe la imagen tal como se
+        # presenta. En retrato se intercambia ancho/alto.
         if self.is_portrait:
             w = self.resolution.height
             h = self.resolution.width
@@ -234,16 +236,19 @@ class SyntheticSurface:
 class InputEvent:
     def __init__(self):
         self.session: Optional[SessionId] = None
-        self.kind: str = ""  # touch, touch-cancel, mouse, key, rotate
+        self.monitor_id: Optional[MonitorId] = None
+        self.kind: str = ""
         self.x: int = 0
         self.y: int = 0
         self.timestamp_ms: int = 0
         self.sequence: int = 0
         self.touch_id: Optional[str] = None
+        self.geometry_generation: int = 0
+        self.presented_frame: int = 0
+        self.image_ready: bool = False
 
 
 class ISimulatedDriverAdapter:
-    """Adaptador de controlador SIMULADO. Contrato mínimo y enumerado."""
     def create_own_monitor(self, device_id: DeviceId, session: SessionId,
                            resolution: Resolution, orientation: Orientation) -> Result:
         raise NotImplementedError
@@ -260,9 +265,12 @@ class ISimulatedDriverAdapter:
     def reconnect_by_stable_identity(self, device_id: DeviceId, new_session: SessionId) -> Result:
         raise NotImplementedError
 
+    # Inyección de fallos explícitos para pruebas de retirada incierta.
+    def set_failure_mode(self, mode: Optional[str]):
+        raise NotImplementedError
+
 
 class IHostKernel:
-    """Núcleo del host. Operaciones acotadas, sin comandos arbitrarios."""
     def register_device(self, name: str) -> Result:
         raise NotImplementedError
 
@@ -301,5 +309,10 @@ class IHostKernel:
     def submit_input(self, input_event: InputEvent) -> Result:
         raise NotImplementedError
 
-    def get_surface(self, session: SessionId) -> Optional[SyntheticSurface]:
+    def get_surface(self, session: SessionId,
+                    monitor_id: Optional[MonitorId] = None) -> Optional[SyntheticSurface]:
+        raise NotImplementedError
+
+    def present_frame(self, session: SessionId, monitor_id: MonitorId,
+                      frame_no: int) -> Result:
         raise NotImplementedError

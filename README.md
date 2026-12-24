@@ -46,7 +46,7 @@ Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos
 | [Microsoft IddCx](https://learn.microsoft.com/es-es/windows-hardware/drivers/display/indirect-display-driver-model-overview) y [firma de controladores](https://learn.microsoft.com/en-us/windows-hardware/drivers/develop/signing-a-driver) | Referencia técnica primaria | Firma y seguridad son condiciones de lanzamiento. |
 
 ### Fases
-- **PDC-001E:** primer prototipo funcional del host sin instalar controladores (`pdc-001e-host-simulado`): núcleo de host + adaptador de controlador simulado, simulador de cliente Android y vista de control, ciclo de sesión/emparejamiento, mapeo de entrada contra superficie ficticia, ensayo loopback de transporte sintético, pruebas automatizadas del contrato. Ver `docs/ENTREGA-PDC-001E-20261224.md`.</arg_value>
+- **PDC-001F:** robustece el host simulado e integra las maquetas (`pdc-001f-host-simulacion-integrada`): autorización/sesiones endurecidas, propiedad y recuperación, imagen y toque con generación vigente, transporte acotado, servidor de estado en 127.0.0.1. Ver `docs/ENTREGA-PDC-001F-20261224.md`.</arg_value></arg_value>
 - **PDC-002:** prototipo aislado de segundo monitor real por Wi-Fi, solo con autorización para dependencias/controladores.
 - **PDC-003:** emparejamiento seguro, control de entrada, reconexión, gestión de ventanas, resolución y optimización medida.
 - **PDC-004:** USB, orientación, diversidad de dispositivos, pruebas de uso prolongado y experiencia de instalación/desinstalación.

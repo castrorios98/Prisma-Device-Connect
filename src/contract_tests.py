@@ -158,24 +158,33 @@ class ContractTests:
     def test_duplicate_orders(self):
         k = HostKernel(SimulatedDriverAdapter())
         dev, s, m = self.register_and_authorize(k, AuthorizationLevel.AuthorizedControl)
+        k.present_frame(s, m, 1)
         # Primero probar entrada duplicada (con monitor aun existente).
         ev1 = InputEvent()
         ev1.session = s
+        ev1.monitor_id = m
         ev1.kind = "touch"
         ev1.x = 100
         ev1.y = 100
         ev1.timestamp_ms = now_ms()
         ev1.sequence = 5
         ev1.touch_id = "t1"
+        ev1.geometry_generation = 1
+        ev1.presented_frame = 1
+        ev1.image_ready = True
         k.submit_input(ev1)
         ev2 = InputEvent()
         ev2.session = s
+        ev2.monitor_id = m
         ev2.kind = "touch"
         ev2.x = 100
         ev2.y = 100
         ev2.timestamp_ms = now_ms()
         ev2.sequence = 5
         ev2.touch_id = "t1"
+        ev2.geometry_generation = 1
+        ev2.presented_frame = 1
+        ev2.image_ready = True
         r3 = k.submit_input(ev2)
         self.check(not r3.ok and r3.code == ErrorCodes.DuplicateOrder,
                    "secuencia duplicada rechazada", r3.code)
@@ -220,23 +229,33 @@ class ContractTests:
     def test_coordinates_aspect_and_rotation(self):
         k = HostKernel(SimulatedDriverAdapter())
         dev, s, m = self.register_and_authorize(k, AuthorizationLevel.AuthorizedControl)
-        surface = k.get_surface(s)
+        surface = k.get_surface(s, m)
         self.check(surface is not None, "superficie sintetica disponible")
+        k.present_frame(s, m, 1)
+        surface = k.get_surface(s, m)
         ev_ok = InputEvent()
         ev_ok.session = s
+        ev_ok.monitor_id = m
         ev_ok.kind = "touch"
         ev_ok.x = surface.margin_x + 10
         ev_ok.y = surface.margin_y + 10
         ev_ok.timestamp_ms = now_ms()
         ev_ok.sequence = 1
+        ev_ok.geometry_generation = surface.geometry_generation
+        ev_ok.presented_frame = surface.presented_frame
+        ev_ok.image_ready = True
         self.check(k.submit_input(ev_ok).ok, "toque dentro del area aceptado")
         ev_out = InputEvent()
         ev_out.session = s
+        ev_out.monitor_id = m
         ev_out.kind = "touch"
         ev_out.x = 5
         ev_out.y = 5
         ev_out.timestamp_ms = now_ms()
         ev_out.sequence = 2
+        ev_out.geometry_generation = surface.geometry_generation
+        ev_out.presented_frame = surface.presented_frame
+        ev_out.image_ready = True
         r_out = k.submit_input(ev_out)
         self.check(not r_out.ok and r_out.code == ErrorCodes.OutOfArea,
                    "toque fuera del area rechazado", r_out.code)

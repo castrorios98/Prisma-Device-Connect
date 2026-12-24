@@ -54,6 +54,7 @@ Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos
 ### Investigación complementaria
 
 - [Ciclo seguro del controlador y permisos](docs/PDC-001-CICLO-DRIVER-Y-PERMISOS.md): verificar paquete, separación de privilegios y retirada selectiva antes de probar PDC-002; firma y distribución pendientes.
+- [Validación del paquete de controlador (PDC-001B)](docs/PDC-001B-VALIDACION-PAQUETE.md): auditoría de fuentes oficiales de Virtual Display Driver (MttVDD) 26.12.3, Virtual Driver Control y TabletMonitor; comparativa VDD prefirmado vs IddCx propio; contrato mínimo host↔controlador; preparación del ensayo PDC-002; veredicto GO condicional. Firma Windows y derechos de redistribución pendientes de verificar binariamente.
 
 ### Criterios mínimos de aceptación
 Windows identifica dos monitores y muestra ventanas distintas; el cursor cruza ambas pantallas; copiar/pegar funciona en la sesión Windows; una sesión autorizada funciona sin internet en la red local y un equipo ajeno no puede verla ni controlar entrada. Probar desconexión/reconexión, suspensión, cambio de red, rotación, legibilidad de texto, calidad real y fluidez con carga representativa. Cualquier fallo o restricción debe mostrarse claramente. Comparar con las alternativas actuales en equipos equivalentes y decidir si el proyecto aporta una mejora comprobable.

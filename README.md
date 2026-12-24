@@ -46,7 +46,7 @@ Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos
 | [Microsoft IddCx](https://learn.microsoft.com/es-es/windows-hardware/drivers/display/indirect-display-driver-model-overview) y [firma de controladores](https://learn.microsoft.com/en-us/windows-hardware/drivers/develop/signing-a-driver) | Referencia técnica primaria | Firma y seguridad son condiciones de lanzamiento. |
 
 ### Fases
-- **PDC-001:** [investigación Windows, calidad y quejas](docs/PDC-001-INVESTIGACION-WINDOWS.md) y [conexión local, Android y USB](docs/PDC-001-CONEXION-LOCAL-Y-ANDROID.md) documentadas; [protocolo de calidad, latencia y consumo](docs/PDC-001-PROTOCOLO-CALIDAD-LATENCIA.md) para medir la experiencia sin degradación silenciosa; [disposición, DPI y reconexión](docs/PDC-001-VENTANAS-DPI-Y-RECONEXION.md) para conservar ventanas y evitar entradas mal dirigidas. VDD firmado y transporte WebRTC/libdatachannel como candidatos; falta validar paquete, permisos, calidad y rendimiento. Sin instalaciones ni gastos.
+- **PDC-001:** [investigación Windows, calidad y quejas](docs/PDC-001-INVESTIGACION-WINDOWS.md) y [conexión local, Android y USB](docs/PDC-001-CONEXION-LOCAL-Y-ANDROID.md) documentadas; [protocolo de calidad, latencia y consumo](docs/PDC-001-PROTOCOLO-CALIDAD-LATENCIA.md) para medir la experiencia sin degradación silenciosa; [disposición, DPI y reconexión](docs/PDC-001-VENTANAS-DPI-Y-RECONEXION.md) para conservar ventanas y evitar entradas mal dirigidas. VDD 26.12.3 queda NO-GO por aislamiento insuficiente, firma y derechos sin verificar; transporte WebRTC/libdatachannel sigue como candidato. Falta validar permisos, calidad y rendimiento. Sin instalaciones ni gastos.
 - **PDC-002:** prototipo aislado de segundo monitor real por Wi-Fi, solo con autorización para dependencias/controladores.
 - **PDC-003:** emparejamiento seguro, control de entrada, reconexión, gestión de ventanas, resolución y optimización medida.
 - **PDC-004:** USB, orientación, diversidad de dispositivos, pruebas de uso prolongado y experiencia de instalación/desinstalación.
@@ -62,6 +62,7 @@ No iniciar implementación, instalación, compra, firma, publicación de binario
 
 ## Encargo preparado — 24 dic 2026
 
-- [PDC-001B: validación de paquete de controlador](docs/ENCARGO-PDC-001B-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
+- [PDC-001B: validación de paquete de controlador](docs/ENCARGO-PDC-001B-20261224.md). Auditoría documental completada; condiciones de firma y derechos pendientes.
 
-- [PDC-001C: propiedad y admisión del controlador](docs/ENCARGO-PDC-001C-20261224.md): revisión de entrega previa y encargo preparado. Sin ejecución confirmada.
+- [PDC-001C: propiedad y admisión del controlador](docs/ENCARGO-PDC-001C-20261224.md): entrega revisada; NO-GO para instalación por falta de aislamiento.
+- [PDC-001D: controlador seguro](docs/ENCARGO-PDC-001C-20261224.md#encargo-siguiente-pdc-001d-entregado-al-propietario-24-dic-1054-cr): nuevo encargo entregado; ejecución pendiente.

@@ -58,11 +58,13 @@ Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos
 ### Criterios mínimos de aceptación
 Windows identifica dos monitores y muestra ventanas distintas; el cursor cruza ambas pantallas; copiar/pegar funciona en la sesión Windows; una sesión autorizada funciona sin internet en la red local y un equipo ajeno no puede verla ni controlar entrada. Probar desconexión/reconexión, suspensión, cambio de red, rotación, legibilidad de texto, calidad real y fluidez con carga representativa. Cualquier fallo o restricción debe mostrarse claramente. Comparar con las alternativas actuales en equipos equivalentes y decidir si el proyecto aporta una mejora comprobable.
 
-No iniciar implementación, instalación, compra, firma, publicación de binarios o despliegue sin autorización. La documentación no es evidencia de funcionamiento.
+PDC-001E autoriza un prototipo aislado con simulador; no autoriza instalación de controladores, compra, firma, publicación de binarios ni despliegue. La documentación no es evidencia de funcionamiento.
 
 ## Encargo preparado — 24 dic 2026
 
 - [PDC-001B: validación de paquete de controlador](docs/ENCARGO-PDC-001B-20261224.md). Auditoría documental completada; condiciones de firma y derechos pendientes.
 
 - [PDC-001C: propiedad y admisión del controlador](docs/ENCARGO-PDC-001C-20261224.md): entrega revisada; NO-GO para instalación por falta de aislamiento.
-- [PDC-001D: controlador seguro](docs/ENCARGO-PDC-001C-20261224.md#encargo-siguiente-pdc-001d-entregado-al-propietario-24-dic-1054-cr): entrega 29f5662 revisada: NO-GO del controlador, contrato de host documentado. Cerrado por hoy.
+- [PDC-001D: controlador seguro](docs/ENCARGO-PDC-001C-20261224.md#encargo-siguiente-pdc-001d-entregado-al-propietario-24-dic-1054-cr): entrega 29f5662 revisada: NO-GO del controlador, contrato de host documentado. Entrega histórica; retomado con PDC-001E.
+
+- [PDC-001E: prototipo del host sin controlador](https://github.com/castrorios98/Prisma-Device-Connect/blob/4edee2898cedc1b332224988d993df37589bb7ca/docs/ENCARGO-PDC-001E-20261224.md): encargo a Kilo retomado; interfaz de monitor simulado, ciclo de sesión, cliente/imagen ficticia, pruebas de propiedad, desconexión y orientación. Mantener NO-GO de VDD; sin captura real, instalación ni prueba de segundo monitor. Entrega pendiente.

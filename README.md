@@ -63,3 +63,5 @@ No iniciar implementación, instalación, compra, firma, publicación de binario
 ## Encargo preparado — 24 dic 2026
 
 - [PDC-001B: validación de paquete de controlador](docs/ENCARGO-PDC-001B-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
+
+- [PDC-001C: propiedad y admisión del controlador](docs/ENCARGO-PDC-001C-20261224.md): revisión de entrega previa y encargo preparado. Sin ejecución confirmada.

@@ -2,7 +2,7 @@
 
 Aplicación propuesta para convertir celulares y tablets Android en un monitor adicional real de una PC Windows, con conexión sencilla, imagen nítida y bajo consumo de recursos.
 
-**Estado:** definición inicial del producto e investigación documental. No existe todavía un ejecutable, APK ni controlador validado. No se ha elegido licencia de distribución ni arquitectura definitiva.
+**Estado:** primer prototipo aislado del host y cliente simulado publicado en rama de desarrollo PDC-001E. No existe todavía un ejecutable, APK ni controlador validado para extender el escritorio real. No se ha elegido licencia de distribución ni arquitectura definitiva.
 
 ## 1. Experiencia deseada
 
@@ -67,4 +67,4 @@ PDC-001E autoriza un prototipo aislado con simulador; no autoriza instalación d
 - [PDC-001C: propiedad y admisión del controlador](docs/ENCARGO-PDC-001C-20261224.md): entrega revisada; NO-GO para instalación por falta de aislamiento.
 - [PDC-001D: controlador seguro](docs/ENCARGO-PDC-001C-20261224.md#encargo-siguiente-pdc-001d-entregado-al-propietario-24-dic-1054-cr): entrega 29f5662 revisada: NO-GO del controlador, contrato de host documentado. Entrega histórica; retomado con PDC-001E.
 
-- [PDC-001E: prototipo del host sin controlador](https://github.com/castrorios98/Prisma-Device-Connect/blob/4edee2898cedc1b332224988d993df37589bb7ca/docs/ENCARGO-PDC-001E-20261224.md): encargo a Kilo retomado; interfaz de monitor simulado, ciclo de sesión, cliente/imagen ficticia, pruebas de propiedad, desconexión y orientación. Mantener NO-GO de VDD; sin captura real, instalación ni prueba de segundo monitor. Entrega pendiente.
+- [PDC-001E: prototipo del host sin controlador](https://github.com/castrorios98/Prisma-Device-Connect/blob/4edee2898cedc1b332224988d993df37589bb7ca/docs/ENCARGO-PDC-001E-20261224.md): encargo a Kilo retomado; interfaz de monitor simulado, ciclo de sesión, cliente/imagen ficticia, pruebas de propiedad, desconexión y orientación. Mantener NO-GO de VDD; sin captura real, instalación ni prueba de segundo monitor. Entrega ceddc89 revisada; prototipo simulado y 75 comprobaciones reportadas. [Revisión y pendientes](docs/ENCARGO-PDC-001E-20261224.md#revisión-de-entrega--24-dic-2026-1553-cr): corregir permisos, reconexión, identidad del fotograma y transporte antes de integrar. 30/30 imágenes sintéticas por configuración; no demuestra rendimiento real ni habilita el controlador.

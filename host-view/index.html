@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prisma Device Connect - Vista de control del host (SIMULACION)</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; background:#0b1220; color:#e6edf3; margin:0; padding:16px; }
+  .badge { background:#ff5722; color:#fff; padding:4px 8px; border-radius:4px; font-weight:700; }
+  .panel { border:1px solid #30363d; border-radius:8px; padding:12px; margin:8px 0; background:#161b22; }
+  button { background:#1f6feb; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; margin:4px; }
+  button.danger { background:#da3633; }
+  button.secondary { background:#30363d; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { border:1px solid #30363d; padding:6px; text-align:left; }
+  .state { color:#61e0c7; font-weight:700; }
+</style>
+</head>
+<body>
+<h1>Host Windows - Vista de control <span class="badge">SIMULACION</span></h1>
+<p>Maqueta interactiva local. No instala dependencias, no toca pantalla/GPU/controlador real.</p>
+
+<div class="panel">
+  <h3>Dispositivos emparejados</h3>
+  <table>
+    <tr><th>Dispositivo</th><th>Estado</th><th>Capacidad</th><th>Monitor propio</th></tr>
+    <tr><td>Tablet Demo</td><td class="state" id="st">no emparejado</td><td id="cap">-</td><td id="mon">-</td></tr>
+  </table>
+</div>
+
+<div class="panel">
+  <h3>Acciones</h3>
+  <button onclick="createMon()">Crear monitor propio (simulado)</button>
+  <button onclick="consult()">Consultar estado</button>
+  <button class="danger" onclick="removeMon()">Retirar monitor propio</button>
+  <button class="secondary" onclick="revoke()">Revocar dispositivo</button>
+  <button class="secondary" onclick="reconnect()">Reconectar por identidad</button>
+</div>
+
+<div class="panel">
+  <h3>Log</h3>
+  <pre id="log" style="max-height:200px;overflow:auto;background:#0d1117;padding:8px;border-radius:4px;"></pre>
+</div>
+
+<script>
+let state = 'no emparejado';
+let monitor = null;
+function log(msg){ const l=document.getElementById('log'); l.textContent = msg + '\n' + l.textContent; }
+function createMon(){
+  monitor = 'MON-' + Math.random().toString(36).slice(2,8).toUpperCase();
+  state = 'simulado conectado';
+  document.getElementById('st').textContent = state;
+  document.getElementById('cap').textContent = 'control autorizado';
+  document.getElementById('mon').textContent = monitor + ' (SIMULADO)';
+  log('Monitor propio creado: ' + monitor + ' (simulado, no es monitor real de Windows)');
+}
+function consult(){
+  log('Consulta: estado=' + state + ', monitor=' + (monitor||'ninguno'));
+}
+function removeMon(){
+  if (!monitor){ log('No hay monitor propio que retirar'); return; }
+  log('Monitor propio retirado: ' + monitor);
+  monitor = null;
+  state = 'desconectado';
+  document.getElementById('st').textContent = state;
+  document.getElementById('mon').textContent = '-';
+}
+function revoke(){
+  state = 'revocado';
+  monitor = null;
+  document.getElementById('st').textContent = state;
+  document.getElementById('mon').textContent = '-';
+  document.getElementById('cap').textContent = 'revocado';
+  log('Dispositivo revocado');
+}
+function reconnect(){
+  if (state === 'revocado'){ log('Reconexion rechazada: revocado'); return; }
+  state = 'simulado conectado';
+  document.getElementById('st').textContent = state;
+  log('Reconexion por identidad estable (nueva sesion simulada)');
+}
+</script>
+</body>
+</html>

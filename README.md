@@ -1,1 +1,57 @@
-# Prisma-Device-Connect
+# Prisma Device Connect
+
+Aplicación propuesta para convertir celulares y tablets Android en un monitor adicional real de una PC Windows, con conexión sencilla, imagen nítida y bajo consumo de recursos.
+
+**Estado:** definición inicial del producto e investigación documental. No existe todavía un ejecutable, APK ni controlador validado. No se ha elegido licencia de distribución ni arquitectura definitiva.
+
+## 1. Experiencia deseada
+
+- **Extender el escritorio**, no solamente duplicar la imagen. Windows deberá reconocer un monitor adicional; las aplicaciones siguen ejecutándose en la PC.
+- Arrastrar ventanas entre ambos monitores, controlar Windows con teclado y mouse de la PC, usar toque en Android cuando el usuario lo permita y abrir/cerrar aplicaciones normalmente.
+- Copiar y pegar entre ventanas de la misma sesión de Windows, incluso si están en monitores distintos. Compartir el portapapeles nativo de Android con Windows es una capacidad diferente, opcional y posterior, con permisos explícitos.
+- Compatibilidad inicial: Windows 11 y Windows 10 según soporte y pruebas; celulares y tablets Android, tanto en horizontal como vertical. Evaluar dispositivos de distintas resoluciones, densidades y capacidades, sin asumir compatibilidad universal.
+
+## 2. Conexión sencilla y privada
+
+1. Instalar la aplicación de Windows y la app Android, con instrucciones breves.
+2. Descubrir dispositivos en la misma red local. Mostrar un nombre identificable, confirmar el emparejamiento de ambos lados mediante código o QR y autorizar el dispositivo.
+3. Elegir **Extender pantalla**; Windows crea el monitor virtual y ofrece disposición izquierda/derecha/arriba/abajo.
+4. Recordar dispositivos autorizados, permitir reconexión voluntaria con un clic y ofrecer desconexión/revocación clara. Al desconectar, devolver las ventanas a una pantalla disponible, sin perder trabajo.
+
+Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos y reconexión habitual en pocos segundos, sujetos a validación. No exigir cuentas, direcciones IP manuales, técnicos ni acceso a internet para el funcionamiento local. Diagnóstico claro si la red impide descubrimiento o conexión. USB como segunda etapa: evaluar conexión legítima sin depuración USB obligatoria ni puentes inseguros; no prometer compatibilidad antes de probarla.
+
+## 3. Calidad visual y rendimiento
+
+- Usar la resolución nativa del dispositivo cuando los recursos y la conexión lo permitan; evitar reescalado innecesario, priorizar claridad de textos, bordes y colores. Ajustar DPI/escalado para que los controles tengan tamaño usable en pantallas pequeñas.
+- Modos de calidad y fluidez seleccionables (automático, alta calidad, fluidez, manual), con resolución efectiva y FPS visibles. Avisar si la calidad solicitada no es sostenible; no reducir calidad silenciosamente en modo manual.
+- Objetivos de ensayo, no promesas: 1080p a 30 FPS como referencia, evaluar 60 FPS y resoluciones nativas superiores; medir latencia, FPS efectivos, tiempo de reconexión, nitidez de texto, artefactos al desplazarse, bitrate, CPU, GPU, RAM y batería.
+- Evaluar codificación y decodificación de hardware cuando estén disponibles, con alternativas compatibles y límites de recursos. En equipos modestos, no interrumpir aplicaciones de la PC ni saturar el dispositivo Android. El tamaño del panel no garantiza calidad de transmisión: importan también el codec, bitrate, resolución virtual, red y capacidad de procesamiento.
+
+## 4. Arquitectura candidata y seguridad
+
+- Windows: estudiar Indirect Display Driver (IDD/IddCx) para crear un monitor virtual real, capturar fotogramas y transmitirlos; la app de control debe permanecer ligera y no duplicar el motor gráfico.
+- Android: app nativa candidata para decodificar el flujo, representar la pantalla y transmitir entradas táctiles autorizadas, preservando mapeo correcto de coordenadas.
+- Transporte local autenticado y cifrado, descubrimiento sin publicar pantalla ni credenciales; aprobar entradas de control separadamente, permitir modo solo visual, revocar e invalidar sesiones. No exponer la PC a conexiones de internet por defecto, no almacenar capturas ni historial de portapapeles.
+- El controlador debe tener procedencia, licencia e integridad verificadas y firma válida para el escenario de distribución. No desactivar Secure Boot, protección de integridad de código ni instalar controladores no confiables para evitar restricciones. Examinar requisitos/costos de firma antes de prometer distribución.
+- No intentar eludir protecciones de contenido ni permisos del sistema. Si una aplicación no se puede capturar o controlar legítimamente, avisar.
+
+## 5. Referencias y ruta de evaluación
+
+| Referencia | Qué estudiar | Límite |
+|---|---|---|
+| [spacedesk](https://www.spacedesk.net/) | Extensión real, descubrimiento, opciones Wi-Fi/USB | Revisar configuración, licencia y rendimiento; no copiar código propietario. |
+| [SuperDisplay](https://superdisplay.app/) | Experiencia de monitor y respuesta táctil | Producto comercial; no asumir acceso gratuito. |
+| [Deskreen](https://github.com/Deskreen-PC/Deskreen) | Emparejamiento, transmisión al navegador | Requiere una pantalla adicional virtual o física para extensión real; no asumir control remoto. |
+| [TabletMonitor](https://github.com/hpixsel/TabletMonitor) | Proyecto pequeño con licencia MIT; estudiar pantalla virtual y transmisión Android | Auditar fuente, dependencias, firma y compatibilidad; no se ha probado. |
+| [Microsoft IddCx](https://learn.microsoft.com/es-es/windows-hardware/drivers/display/indirect-display-driver-model-overview) y [firma de controladores](https://learn.microsoft.com/en-us/windows-hardware/drivers/develop/signing-a-driver) | Referencia técnica primaria | Firma y seguridad son condiciones de lanzamiento. |
+
+### Fases
+- **PDC-001:** investigación de soluciones existentes, reutilización según licencia, driver firmado, conexión local, quejas y pruebas comparables. Sin instalaciones ni gastos.
+- **PDC-002:** prototipo aislado de segundo monitor real por Wi-Fi, solo con autorización para dependencias/controladores.
+- **PDC-003:** emparejamiento seguro, control de entrada, reconexión, gestión de ventanas, resolución y optimización medida.
+- **PDC-004:** USB, orientación, diversidad de dispositivos, pruebas de uso prolongado y experiencia de instalación/desinstalación.
+
+### Criterios mínimos de aceptación
+Windows identifica dos monitores y muestra ventanas distintas; el cursor cruza ambas pantallas; copiar/pegar funciona en la sesión Windows; una sesión autorizada funciona sin internet en la red local y un equipo ajeno no puede verla ni controlar entrada. Probar desconexión/reconexión, suspensión, cambio de red, rotación, legibilidad de texto, calidad real y fluidez con carga representativa. Cualquier fallo o restricción debe mostrarse claramente. Comparar con las alternativas actuales en equipos equivalentes y decidir si el proyecto aporta una mejora comprobable.
+
+No iniciar implementación, instalación, compra, firma, publicación de binarios o despliegue sin autorización. La documentación no es evidencia de funcionamiento.

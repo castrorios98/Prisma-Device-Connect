@@ -9,7 +9,7 @@ Aplicación propuesta para convertir celulares y tablets Android en un monitor a
 - **Extender el escritorio**, no solamente duplicar la imagen. Windows deberá reconocer un monitor adicional; las aplicaciones siguen ejecutándose en la PC.
 - Arrastrar ventanas entre ambos monitores, controlar Windows con teclado y mouse de la PC, usar toque en Android cuando el usuario lo permita y abrir/cerrar aplicaciones normalmente.
 - Copiar y pegar entre ventanas de la misma sesión de Windows, incluso si están en monitores distintos. Compartir el portapapeles nativo de Android con Windows es una capacidad diferente, opcional y posterior, con permisos explícitos.
-- Compatibilidad inicial: Windows 11 y Windows 10 según soporte y pruebas; celulares y tablets Android, tanto en horizontal como vertical. Evaluar dispositivos de distintas resoluciones, densidades y capacidades, sin asumir compatibilidad universal.
+- Compatibilidad inicial: Windows 11 como primera plataforma; Windows 10 solo tras evaluación de compatibilidad y soporte de seguridad; celulares y tablets Android, tanto en horizontal como vertical. Evaluar dispositivos de distintas resoluciones, densidades y capacidades, sin asumir compatibilidad universal.
 
 ## 2. Conexión sencilla y privada
 
@@ -46,7 +46,7 @@ Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos
 | [Microsoft IddCx](https://learn.microsoft.com/es-es/windows-hardware/drivers/display/indirect-display-driver-model-overview) y [firma de controladores](https://learn.microsoft.com/en-us/windows-hardware/drivers/develop/signing-a-driver) | Referencia técnica primaria | Firma y seguridad son condiciones de lanzamiento. |
 
 ### Fases
-- **PDC-001:** investigación de soluciones existentes, reutilización según licencia, driver firmado, conexión local, quejas y pruebas comparables. Sin instalaciones ni gastos.
+- **PDC-001:** [investigación Windows, calidad y quejas](docs/PDC-001-INVESTIGACION-WINDOWS.md) documentada; falta profundizar en transporte/Android y validar un paquete firmado. Sin instalaciones ni gastos.
 - **PDC-002:** prototipo aislado de segundo monitor real por Wi-Fi, solo con autorización para dependencias/controladores.
 - **PDC-003:** emparejamiento seguro, control de entrada, reconexión, gestión de ventanas, resolución y optimización medida.
 - **PDC-004:** USB, orientación, diversidad de dispositivos, pruebas de uso prolongado y experiencia de instalación/desinstalación.

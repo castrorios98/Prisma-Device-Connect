@@ -65,4 +65,4 @@ No iniciar implementación, instalación, compra, firma, publicación de binario
 - [PDC-001B: validación de paquete de controlador](docs/ENCARGO-PDC-001B-20261224.md). Auditoría documental completada; condiciones de firma y derechos pendientes.
 
 - [PDC-001C: propiedad y admisión del controlador](docs/ENCARGO-PDC-001C-20261224.md): entrega revisada; NO-GO para instalación por falta de aislamiento.
-- [PDC-001D: controlador seguro](docs/ENCARGO-PDC-001C-20261224.md#encargo-siguiente-pdc-001d-entregado-al-propietario-24-dic-1054-cr): nuevo encargo entregado; ejecución pendiente.
+- [PDC-001D: controlador seguro](docs/ENCARGO-PDC-001C-20261224.md#encargo-siguiente-pdc-001d-entregado-al-propietario-24-dic-1054-cr): entrega 29f5662 revisada: NO-GO del controlador, contrato de host documentado. Cerrado por hoy.

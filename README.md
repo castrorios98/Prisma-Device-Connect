@@ -71,5 +71,5 @@ PDC-001E autoriza un prototipo aislado con simulador; no autoriza instalación d
 
 - [PDC-001F: robustez del host y simulación integrada](docs/ENCARGO-PDC-001F-20261224.md): entrega c129c61 publicada y revisada; mejoras parciales de permisos/estado, servidor loopback inicial. 95 comprobaciones reportadas; integración de HTML y métrica 30/30 no demostradas por el código. Pendientes precisos en revisión. Controlador real NO-GO.
 
-- [PDC-001G — robustez de simulación integrada](docs/ENCARGO-PDC-001G-20261224.md): encargo a Kilo, sin controlador ni acceso real al escritorio. Pendiente.
+- [PDC-001G — robustez de simulación integrada](docs/ENCARGO-PDC-001G-20261224.md): encargo iniciado; bloqueado por autorización del CLI, rama local sin cambios. Sin controlador ni acceso real al escritorio.
 

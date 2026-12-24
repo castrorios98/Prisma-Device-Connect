@@ -59,3 +59,7 @@ Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos
 Windows identifica dos monitores y muestra ventanas distintas; el cursor cruza ambas pantallas; copiar/pegar funciona en la sesión Windows; una sesión autorizada funciona sin internet en la red local y un equipo ajeno no puede verla ni controlar entrada. Probar desconexión/reconexión, suspensión, cambio de red, rotación, legibilidad de texto, calidad real y fluidez con carga representativa. Cualquier fallo o restricción debe mostrarse claramente. Comparar con las alternativas actuales en equipos equivalentes y decidir si el proyecto aporta una mejora comprobable.
 
 No iniciar implementación, instalación, compra, firma, publicación de binarios o despliegue sin autorización. La documentación no es evidencia de funcionamiento.
+
+## Encargo preparado — 24 dic 2026
+
+- [PDC-001B: validación de paquete de controlador](docs/ENCARGO-PDC-001B-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.

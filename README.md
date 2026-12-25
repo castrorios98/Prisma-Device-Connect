@@ -2,7 +2,14 @@
 
 Aplicación propuesta para convertir celulares y tablets Android en un monitor adicional real de una PC Windows, con conexión sencilla, imagen nítida y bajo consumo de recursos.
 
-**Estado:** primer prototipo aislado del host y cliente simulado publicado en rama de desarrollo PDC-001E. No existe todavía un ejecutable, APK ni controlador validado para extender el escritorio real. No se ha elegido licencia de distribución ni arquitectura definitiva.
+**Estado:** prototipos de host y transporte de ensayo; APK de laboratorio local, no validado en Android físico. El escritorio extendido real no está aprobado. Licencia de distribución y controlador definitivo pendientes.
+
+## Estado de desarrollo — 25 de diciembre de 2026
+
+- PDC-001G y PDC-001H: candidatos locales con refuerzo de sesión, revocación persistente, reconexión, estado incierto y simulación. Se reportaron 119 y 139 comprobaciones respectivamente.
+- PDC-001I: candidato local con transmisor de patrones H.264 y APK Android de laboratorio (156 comprobaciones reportadas). Transporte TLS local de vídeo precomprimido comprobado; no equivale a reproducción inalámbrica en Android real. El APK de ensayo aún no conecta equipos por red privada y no debe instalarse como producto terminado.
+- Prioridad: Wi-Fi local, con Wi-Fi Direct como alternativa a evaluar; no depender del cable. Emparejamiento sencillo, autorización explícita, calidad de texto y resolución/fluidez comprobables en pantallas 16:10 y otras geometrías. 
+- PDC-002 de escritorio extendido permanece NO-GO: falta aprobar un controlador firmado, con derechos de distribución y creación/retirada exclusiva de su pantalla. El siguiente paso es validar un piloto inalámbrico limitado de patrones, separado del escritorio real. Sin instalación, fusión ni despliegue.
 
 ## 1. Experiencia deseada
 
@@ -18,7 +25,7 @@ Aplicación propuesta para convertir celulares y tablets Android en un monitor a
 3. Elegir **Extender pantalla**; Windows crea el monitor virtual y ofrece disposición izquierda/derecha/arriba/abajo.
 4. Recordar dispositivos autorizados, permitir reconexión voluntaria con un clic y ofrecer desconexión/revocación clara. Al desconectar, devolver las ventanas a una pantalla disponible, sin perder trabajo.
 
-Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos y reconexión habitual en pocos segundos, sujetos a validación. No exigir cuentas, direcciones IP manuales, técnicos ni acceso a internet para el funcionamiento local. Diagnóstico claro si la red impide descubrimiento o conexión. USB como segunda etapa: evaluar conexión legítima sin depuración USB obligatoria ni puentes inseguros; no prometer compatibilidad antes de probarla.
+Objetivo de experiencia: configuración inicial guiada en menos de cinco minutos y reconexión habitual en pocos segundos, sujetos a validación. No exigir cuentas, direcciones IP manuales, técnicos ni acceso a internet para el funcionamiento local. Diagnóstico claro si la red impide descubrimiento o conexión. Wi-Fi local como opción principal; Wi-Fi Direct como alternativa a evaluar. El cable no debe ser un requisito. No recurrir a depuración USB ni a puentes inseguros.
 
 ## 3. Calidad visual y rendimiento
 
@@ -71,5 +78,5 @@ PDC-001E autoriza un prototipo aislado con simulador; no autoriza instalación d
 
 - [PDC-001F: robustez del host y simulación integrada](docs/ENCARGO-PDC-001F-20261224.md): entrega c129c61 publicada y revisada; mejoras parciales de permisos/estado, servidor loopback inicial. 95 comprobaciones reportadas; integración de HTML y métrica 30/30 no demostradas por el código. Pendientes precisos en revisión. Controlador real NO-GO.
 
-- [PDC-001G — robustez de simulación integrada](docs/ENCARGO-PDC-001G-20261224.md): encargo iniciado; bloqueado por autorización del CLI, rama local sin cambios. Sin controlador ni acceso real al escritorio.
+- [PDC-001G — robustez de simulación integrada](docs/ENCARGO-PDC-001G-20261224.md): entrega local candidata, seguida de PDC-001H e I descritos arriba. Sin controlador ni acceso real al escritorio.
 

@@ -9,6 +9,7 @@ Aplicación propuesta para convertir celulares y tablets Android en un monitor a
 - PDC-001G y PDC-001H: candidatos locales con refuerzo de sesión, revocación persistente, reconexión, estado incierto y simulación. Se reportaron 119 y 139 comprobaciones respectivamente.
 - PDC-001I: candidato local con transmisor de patrones H.264 y APK Android de laboratorio (156 comprobaciones reportadas). Transporte TLS local de vídeo precomprimido comprobado; no equivale a reproducción inalámbrica en Android real. El APK de ensayo aún no conecta equipos por red privada y no debe instalarse como producto terminado.
 - Prioridad: Wi-Fi local, con Wi-Fi Direct como alternativa a evaluar; no depender del cable. Emparejamiento sencillo, autorización explícita, calidad de texto y resolución/fluidez comprobables en pantallas 16:10 y otras geometrías. 
+- PDC-001J: candidato de piloto privado, con selección explícita de conexión, autorización y APK de laboratorio. No instalado, ni validado en tablet física ni en red Wi-Fi real; falta prueba de cancelación, recuperación y calidad real.
 - PDC-002 de escritorio extendido permanece NO-GO: falta aprobar un controlador firmado, con derechos de distribución y creación/retirada exclusiva de su pantalla. El siguiente paso es validar un piloto inalámbrico limitado de patrones, separado del escritorio real. Sin instalación, fusión ni despliegue.
 
 ## 1. Experiencia deseada

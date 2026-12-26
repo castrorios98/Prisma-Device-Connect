@@ -23,6 +23,8 @@ Aplicación propuesta para convertir celulares y tablets Android en un monitor a
 
 ## 2. Conexión sencilla y privada
 
+**Decisión de diseño (25 dic. 2026):** la pantalla de laboratorio con IP, puerto, huella e invitación manual se considera demasiado compleja y visualmente insuficiente. La interfaz de uso habitual debe presentar búsqueda de equipos, emparejamiento sencillo con confirmación bilateral e identidad verificada, conexión/desconexión, calidad y estado claros; reservar datos técnicos para un apartado avanzado. Mantener las protecciones de permisos, revocación y aislamiento. La prueba física del candidato actual no se modifica por esta decisión.
+
 1. Instalar la aplicación de Windows y la app Android, con instrucciones breves.
 2. Descubrir dispositivos en la misma red local. Mostrar un nombre identificable, confirmar el emparejamiento de ambos lados mediante código o QR y autorizar el dispositivo.
 3. Elegir **Extender pantalla**; Windows crea el monitor virtual y ofrece disposición izquierda/derecha/arriba/abajo.

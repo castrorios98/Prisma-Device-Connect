@@ -1,5 +1,7 @@
 # Prisma Device Connect
 
+**[Punto de reanudación — 26 de diciembre de 2026](docs/CONTINUIDAD-20261226.md)**: consultar primero para continuar el trabajo y preservar entregas anteriores.
+
 Aplicación propuesta para convertir celulares y tablets Android en un monitor adicional real de una PC Windows, con conexión sencilla, imagen nítida y bajo consumo de recursos.
 
 **Estado:** prototipos de host y transporte de ensayo; APK de laboratorio local, no validado en Android físico. El escritorio extendido real no está aprobado. Licencia de distribución y controlador definitivo pendientes.
